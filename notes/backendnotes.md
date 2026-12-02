@@ -350,9 +350,13 @@ function get(path, callback) {  / here path is the endpoint and callback is  the
 # ✅ How do you handle errors in an API?
   i will use try catch , global error handler middleware , handle expected situations
 
+# ACCESS AND REFRESH TOKEN:
+implementing accesss and ref token authntication is calle dual and hybridd authentication where acess tokein is short live for eg 15 min and refresh token is long live for eg 1 week 
+we use jwt for creating both token and add in cookies create both acess an refresh token cookie for eg if the acess token get expriredd in the middleware only we implement a logic to generate a new acess and refresh token using the existing refresh token automatically . 
+
 
 # ✅ How would you read and return data from a JSON file?
-   i will use fs module method for read data and then simply parse it use json .parse
+   will use fs module method for read data and then simply parse it use json .parse
     e.g. : const data = await fs .read File("./data/users. j Son", "utf-8");
     const users = JSON .parse(data);
 
@@ -471,6 +475,12 @@ get Users(),
 get Products(),
 get Orders()
 ]);
+
+6. How do you identify and resolve race conditions when multiple operations update the same record?
+7. How would you process a 20 GB NDJSON file with bounded memory?
+8. How would you implement checkpoint-based processing for crash recovery?
+9. What information should be persisted in checkpoints to avoid duplicate or missing records?
+10. How would you design a FastAPI service to resume processing safely after a crash?
 ```
 
 This improves performance because all three requests run at the same time. If one request depends on another, then I would run them sequentially using `await`.

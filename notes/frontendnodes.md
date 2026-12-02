@@ -10,6 +10,9 @@ JSX (JavaScript XML) is a syntax extension for JavaScript that lets you write HT
 react only change value in ui when its component re render and value only chagne when the variabke are inside state . eg use state , normal varaible dosent cause rerender in react  they cahnge the value but they do not cause re render so they directly get updated in ui . 
 
 
+# What is React Fiber? How does it improve rendering performance?
+React Fiber is the internal reconciliation engine of React. It was introduced to make React's rendering process more flexible and efficient.
+Fiber breaks rendering work into smaller units, so React can prioritize important updates and pause or resume lower-priority work when necessary. This helps keep the UI responsive, especially in large applications.
 
 # What is React, and why is it used ?
 React is a JavaScript library developed by Facebook for creating user interfaces, particularly in single-page applications. It enables the use of reusable components that manage their own state. Key advantages include a component-driven architecture, optimized updates through the virtual DOM, a declarative approach for better readability, and robust community backing.
@@ -29,10 +32,13 @@ working :
 
 3. cotrolleed evvent means porper storing input value inside states getting values using on cahnge  and properly setting up the whole input form or whatever with proper settup aso cleaing up button to clear the input value if user want to erase it .
 
+# unControlled Components 
+comoneents where we directly use dom object liek queryselector  or useref to get  the input value from form an input fields is called as uncontrolled components . Anywhere we are not using states and use dom objects directly is called uncontrolled components .
+
 # Props
 passing data from one comonent to another is calledd as prop , pops are called properties .
 # Default Props
-porps whose value are define as default inside the parameter eg : function app({pops a , colour="greeen"}) now whereevver we use this app function and pass colour then it will use that colour but if not passed the default is free
+porps whose value are define as default inside the parameter eg : function app({pops a , colour="greeen"}) now whereevver we use this app function and pass colour then it will use that colour but if not passed the default is green
 
 # JSX AS Props
 we wrap up html isnde that fucntion and destructure it as an children in the main fun is called a passing jsx also children prop
@@ -41,6 +47,26 @@ eg: <app> <h1> hi </h1> </app>
 
  eg: app({children})=>{ return ( <div> children </div>)
 
+# Pure Components & Pure FUNCTIONS
+component which dosent use direct variabe outside  of there component other thatn props  and state are caled  pure  component in easy word if we directly  use a varibale that is not defined in our component and we are using it directly not a pure  component eg:
+
+let a= 1 
+fucntion compoonent (){
+  a = 40 
+  }
+  rturn ( <h1> a <h1>)
+}
+ see here we are changing value  directly of variable not defined in our component this is not pure
+
+
+ Pure fn are fun that give exact value if thee inpput is same eg:
+ 
+ function sum = (s){
+  return s + 2
+ }
+ sum (2) 
+
+ see here everytime we send 2 it wil retunr 4  and everytime we  send 3 it wil  send 5 so this is pure fn 
 
 # Functional Components vs Class Components
 Class components are ES6 classes that extend React. Component and rely on lifecycle methods (componentDidMount, componentDidUpdate, etc.) and this.state.
@@ -76,6 +102,150 @@ Because the browser's Real DOM is relatively expensive to manipulate. Imagine a 
 A React Node refers to any unit that can be rendered in React, such as an element, string, number, or null EASY EG : html
 React Fragments allow you to group multiple elements without adding extra nodes to the DOM. e g <> </>
 
+# Life Cycle Methods in React
+MOUNTING (CREATE) , UPDATING , UNMOUNTING (DELTEING ) THESE ARE THE 3PHASES lifestyle ofreact and is controlled by useeffect when we pass useeffect with no dependenice it get created  , when we pass dependencies with pops or states it udpated and when we use retunn inside useffect to clean it unmount . And unmounting main logic is inside the parent componet from wheere we conditional render the component if true and run the unmont when false . 
+
+ask ; if we are conditional rendering than the component will nto even calle if false than how the return use effect will run and how unmount will be done 
+
+Answer: React ko component ka previous render yaad rehta hai. React internally track karta hai ki kaunsa component mount hua tha aur uske effects registered hain.
+
+
+# Styled Component:
+styled component are 3rd party npm pakage used to create a centralizeeed styling which can be used in the whoe compnent without giving styling again and again to same html tag 
+
+for eg : we use mutiple h1 tag in one component and isnted of stylign every h1 tag inidvidualy we will create one styled compoent for h1 tag for that particualr compient and use that styled comonent for css across every h1 tag in tahat component eg 
+
+const heading = styled.h1`
+colour : red ; text: grey; margin: 20px; ` 
+
+now instedd of using  h1 use heading : <heading> this is styled h1  comonent </heaing>  this is now h1 tag the heading tag 
+
+
+# useREf
+useref is a hoook in react used to directly manipulate the dom and thats why react say to avoid using this , we use it like this :
+cont h1ref = useRef(null)
+
+<h1 ref={h1ref}> yo <h1>
+
+now we can use h1ref variable to find details like h1ref.current.value  or h1ref.cuurent.style and more and use this inside an handler and can manipulate the details using this  , 
+we can use with any html element using ref={} attribute and do things around that , useref dosent cause re render 
+
+# React Router :
+reactrouter is a used for setting up routing in frontend here majoryly we have 3 thing to set up routing in frontend 
+1> browser router 2> Routes  3? route
+
+we get these 3 componnent from react router dom we need to wrap our main app component inside  where we have setup the routes and all things are working and implemented inside app component  we need to wrap app like this :
+<BrowserRoute> <APP> </BrowserRoute>
+
+then inisde app we create routing with routes and route 
+<>
+<Nav/>
+<Routes>
+<Route path="/home"  element={<Home/>} />
+</Routes>
+</>
+
+and crete multiple route inside this Routes 
+
+we use link on top because we need navbar to be visibble in every route and inside nav we gives links of these routes  so user can naviagte .
+eg inside nav :
+
+options like <Link to="home"> Home </link> more links like this .
+
+# React Router 404 :
+if user search for route thta is not avaiable should give 404 page not found or redirect tot home page how to use that 
+<Route path="/*"  element={<Navigate to="/home" } /> and this should be declared at teh bottom of routes  
+
+here Navigate is the react router module 
+
+# Outlet  and Nested routing :
+in React Router is used to render child routes inside a parent route.
+means when we create nedted routing means routing inside routing and when we want to display component routed from child we have to use </outlet>
+eg:
+ 
+ suppose this is college page which have linkk of  student and enreollment page  : 
+<>
+<Navlink path="/sudent"  to="/sudent"  />
+<Navlink path="/entrolment "  to="/entrolment"  />
+<Outlet/> // this will display the child component 
+<>
+
+now in app component :
+<Routes>
+  <Route path="/college"  element={<Home/>} > 
+
+   <Route path="/sudent"  element={<sudent/>} />
+   <Route path="/entrolment"  element={<entrolment/>} />
+
+  </Route>
+</Routes>
+</>
+
+# Navlink  vs link :
+both are used for redirection but inside the navbar we should use navlink for redirection because it give us active class and for normal redirection we can use link 
+
+
+# useACION STATE:
+EASY WAY TO GET FROM INPUT DATA WITHOUT ECLARING TOO MANY STATES , Instead of manually managing separate useState hooks for loading spinners, error messages, and response data alongside e.preventDefault(), useActionState handles all three in one place.
+
+EG : const [data, formAction, isPending] = useActionState(form handler event  )
+
+here data is like state   and form action is like action submit and all and is pendding is like 
+and isnide the form handler we get (prevstatee , form data ) prev state so used to get previous stae and form data is the overall form data which can get using formdata.get(property name eg "name " field )
+use action state helps to easily manage input form with less complexity .
+
+# LAZY LOADING :
+lazy loading is used to improve  the overall app perfomance to not load all the compoonent at once insted load the component only when user go  to that component by click or what ever , 
+
+in react to implement this we use lazy and suspence react components we imort the component we want to lazy load using lazy function and wrap that componeted inside suspence tag inside jsx with a contiion if user want by something . eg: 
+
+const componentName = lazy(()=> ("./import.filename"))
+
+{ if user want ? <Suspense fallback ={<h1> loading ... </h1>}> <componentName > </Suspense> : Null }
+
+this is how it is done .
+
+# useOPTIMISTIC :
+this hook is used to upate thee ui value immediately without getting res data from backend , we use this hook only when we ae sure the data that need to be updated in frontend is 1000% same data taht will come from baceknd . it helps improving suer interactivity and mostly it used in system for like and all means when we like some post it will automatically upate it without realing in backend result and backend result will come later and if the ressult dosent match with backend it automatically update the result came from baceknd 
+
+we use the state that hold that value and pass inside the useoptimistic and we use  this optimsitic value isside action only eg:
+
+cosnt [value ,setvalue] = useoptimsiti(state value)
+
+function xyzz (){
+  
+  setvalue(...prev , [name , oher field ])
+}
+
+<form onclick={xyzz}>
+
+
+# ACTIVITY 
+THIS event came in react 19.2 it is used in toggling a component when to show when to hide but with a feature that it dosent clear the data from the dom for eg with normal conditional toggline when we switch routes and come back again we lost the data from the form input we gave in ui but using <activity> it store the data and dosent clear it 
+
+eg : 
+
+<activity mode={statevariable = true?"visible" : "hidden" }>
+
+  <component we want to toggle />
+ </activity>
+
+ now if in this component we have some input fieldd and we gave some input and then we switched page to back home an then again we gone to this component the data will be there in the input unti we doont submit it the input fields willl remember it 
+
+
+
+# use EFFECT EVENT :
+WHEN we declare some fn inside useefffect and set its state in the dependency so wheneverstate cahnge the useeffect rerender but then whenever the useeffect rerender it create a brand new variable or instance of that useeffect event and this thing is solved using  USE EFFFECT EVENT  when we decare any fn using this and call it in use effect evvvent with dependency so it only create this fn once and call it again unlike use efffect which create a whole new variabe eg:
+
+const xyz = useeffecctevent(()=>{
+  console.log("useeffect")
+})
+
+useefffect(()=>{
+  xyz()
+},[])
+
+
 #  Context API vs Redux
 🔹 Component Lifecycle : A React component goes through three major stages: mounting, updating, and unmounting. Mounting happens when the component is added to the UI, updating happens 	when its state, props, or relevant context changes and React re-renders it, and unmounting happens when it is removed. In function components, use Effect is commonly used to 	synchronize with external systems and perform cleanup when dependencies change or the component unmounts.
 
@@ -107,24 +277,7 @@ Splitting contexts based on responsibility can reduce the number of affected con
 Avoid putting frequently changing values into a context consumed by a large portion of the application unless necessary.
 
 
-# Life Cycle Methods in React
-MOUNTING (CREATE) , UPDATING , UNMOUNTING (DELTEING ) THESE ARE THE 3PHASES lifestyle ofreact and is controlled by useeffect when we pass useeffect with no dependenice it get created  , when we pass dependencies with pops or states it udpated and when we use retunn inside useffect to clean it unmount . And unmounting main logic is inside the parent componet from wheere we conditional render the component if true and run the unmont when false . 
 
-ask ; if we are conditional rendering than the component will nto even calle if false than how the return use effect will run and how unmount will be done 
-
-Answer: React ko component ka previous render yaad rehta hai. React internally track karta hai ki kaunsa component mount hua tha aur uske effects registered hain.
-
-
-# Styled Component:
-styled component are 3rd party npm pakage used to create a centralizeeed styling which can be used in the whoe compnent without giving styling again and again to same html tag 
-
-for eg : we use mutiple h1 tag in one component and isnted of stylign every h1 tag inidvidualy we will create one styled compoent for h1 tag for that particualr compient and use that styled comonent for css across every h1 tag in tahat component eg 
-
-const heading = styled.h1`
-colour : red ; text: grey; margin: 20px; ` 
-
-now instedd of using  h1 use heading : <heading> this is styled h1  comonent </heaing>  this is now h1 tag the heading tag 
-s
 
 #  Difference between useMemo and useCallback.
 
@@ -141,6 +294,31 @@ s
 
 #  Besides state and props, what else can trigger re-renders?
 A component can re-render when its own state changes, when its parent re-renders, when a consumed Context value changes, or when an external store or subscription that the component depends on updates. use Reducer dispatches also trigger updates. In development, Strict Mode can cause additional render invocations. A re-render doesn't necessarily mean the actual DOM will be updated because React performs reconciliation and only commits the necessary DOM changes."
+
+#  Context API — when should you avoid it?
+I would avoid using Context API for frequently changing state or very large and complex application state. Context can cause multiple consuming components to re-render when the context value changes. For complex global state, I would prefer a state management library like Redux or Zustand.
+I would mainly use Context for relatively stable global data, such as theme, authentication user, or language settings."
+
+#  How do React keys work, and why?
+ Keys in React are used to uniquely identify elements when rendering a list. React uses these keys to understand which items have been added, removed, or changed, so it can update the DOM efficiently. For example, when using .map(), I can provide a unique id as the key.
+
+#  When does a React component re-render?
+    A component generally re-renders when its state changes, its parent re-renders, its props change, or a context value it consumes changes. A re-render means React calls the component 	again to calculate the next UI; it does not necessarily mean the DOM is updated, because React compares the result and commits only the necessary changes.
+
+# What are the different ways to prevent unnecessary re-renders?
+  An unnecessary re-render is when a component runs again even though its output doesn't need to change.
+  The main tools are:
+	React. Memo
+	use Memo
+	use Callback
+	Good component structure
+	Stable props
+	State placement
+
+
+# Prop drilling – how do you avoid it?
+Prop drilling happens when we pass data through multiple components using props, even when the intermediate components don't actually need that data.
+To avoid it, I can use React Context API for global or shared data. For larger applications, I can use state-management libraries like Redux or Zustand.
 
 
 ✅ Explain Redux and its data flow.
@@ -161,18 +339,8 @@ Raw useEffect fetches are prone to race conditions, waterfalls, and redundant ne
 
 ✅ How would you render and manage 10,000+ rows efficiently?
 
-✅ When does a React component re-render?
-    A component generally re-renders when its state changes, its parent re-renders, its props change, or a context value it consumes changes. A re-render means React calls the component 	again to calculate the next UI; it does not necessarily mean the DOM is updated, because React compares the result and commits only the necessary changes.
 
-✅ What are the different ways to prevent unnecessary re-renders?
-  An unnecessary re-render is when a component runs again even though its output doesn't need to change.
-  The main tools are:
-	React. Memo
-	use Memo
-	use Callback
-	Good component structure
-	Stable props
-	State placement
+
 
 ✅ use Effect vs useLayoutEffect
 ✅ Controlled vs Uncontrolled Components
@@ -195,30 +363,12 @@ Q18. Virtual DOM and reconciliation?
 Q19. useEffect and its dependency array
 Q20. useMemo vs useCallback?
 
-Q22. Prop drilling – how do you avoid it?
-Prop drilling happens when we pass data through multiple components using props, even when the intermediate components don't actually need that data.
-To avoid it, I can use React Context API for global or shared data. For larger applications, I can use state-management libraries like Redux or Zustand.
 
 
-Q23. Controlled vs uncontrolled components
-"A controlled component is a form element whose value is managed by React state. Whenever the user changes the input, we update the state using onChange.
-
-const [name, set Name] = use State("");
-
-<input
-  value={name}
-  on Change={(e) => set Name(e. target. value)}
-/>
-
-An uncontrolled component manages its own value in the DOM, and we access the value using a ref when needed.
 
 
-Q24. Context API — when should you avoid it?
-I would avoid using Context API for frequently changing state or very large and complex application state. Context can cause multiple consuming components to re-render when the context value changes. For complex global state, I would prefer a state management library like Redux or Zustand.
-I would mainly use Context for relatively stable global data, such as theme, authentication user, or language settings."
 
-Q25. How do React keys work, and why?
- Keys in React are used to uniquely identify elements when rendering a list. React uses these keys to understand which items have been added, removed, or changed, so it can update the DOM efficiently. For example, when using .map(), I can provide a unique id as the key.
+
 
 Q27. Handling side effects and cleanup?
 
@@ -226,7 +376,32 @@ Q26
 What is React Fiber?
 
 
-✅ Explain Controlled vs Uncontrolled Components. Can an uncontrolled component be converted into a controlled one? Why do uncontrolled components still exist?
+# important questions :
+
+
+1. Server Components vs SSR: what is the difference?
+2. Do you still need useMemo and useCallback with the React Compiler?
+3. useEffect vs useLayoutEffect: when does each one run?
+4. React 19 Actions: useActionState, useOptimistic, useFormStatus
+5. useTransition vs useDeferredValue
+6. Context vs Redux vs Zustand vs TanStack Query
+7. How do you optimize a React app for Core Web Vitals?
+8. useRef vs useState: how do you track the previous value?
+9. Why do keys matter, and what causes hydration mismatches?
+10. Machine coding: debounced search with request cancellation
+
+Written from scratch (usually 45-60 min, docs often allowed, AI usually not):
+
+- a React component that fetches data and shows loading, error and empty states
+
+- debounce or throttle in plain JS
+
+- a responsive card grid or navbar from a screenshot with flexbox/grid
+
+- a small form with validation and a disabled submit while loading
+
+- also be ready to build something small like a search box that hits an api with loading and error states. that's a super common live task and it covers react basics, async handling and ux all at once
+
 ✅ Explain Debouncing and Throttling with real-world examples.
 "Debouncing and throttling are techniques used to control how frequently a function executes when an event happens repeatedly."
 Debouncing means: wait until the user stops triggering the event for a certain amount of time, then execute the function.
@@ -305,9 +480,7 @@ They focused on whether candidates understood:
 
 1. Difference between useEffect and useLayoutEffect.
 
-2. What is React Fiber? How does it improve rendering performance?
-React Fiber is the internal reconciliation engine of React. It was introduced to make React's rendering process more flexible and efficient.
-Fiber breaks rendering work into smaller units, so React can prioritize important updates and pause or resume lower-priority work when necessary. This helps keep the UI responsive, especially in large applications.
+
 
 3. Explain the React rendering lifecycle.
 4. What causes a React component to re-render?
@@ -505,9 +678,7 @@ app.post('/users/:userId/documents', upload.single('documentFile'), (req, res) =
   const clientIP = req.ip;
   const clientBrowser = req.headers['user-agent'];
 
-  // --- LOGIC EXECUTION ---
-  // If we made it this far, the backend can save the file to a database/S3,
-  // check the auth token, trigger an email notification, etc.
+
 
   res.status(201).json({
     message: "Document uploaded successfully",

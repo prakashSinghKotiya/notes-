@@ -224,6 +224,7 @@ Server becomes unavailable.
 - **CSRF** → Force a logged-in user to perform actions.
 - **DoS** → One machine floods the server.
 - **DDoS** → Thousands of machines flood the server.:
+- IDOR attack
 
 
 
